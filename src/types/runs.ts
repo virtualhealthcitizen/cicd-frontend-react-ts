@@ -1,11 +1,11 @@
-import type { RepoKey } from '../index';
+﻿import type { RepoKey } from './index';
 
-// ── GitHub API shapes ─────────────────────────────────────────────────────────
+// â”€â”€ GitHub API shapes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export type RunStatus     = 'queued' | 'in_progress' | 'completed' | 'waiting' | 'requested' | 'pending';
 export type RunConclusion = 'success' | 'failure' | 'cancelled' | 'skipped' | 'timed_out' | 'action_required' | 'neutral' | 'stale' | null;
 
-/** RunConclusion without null — safe to use as a select value or filter key */
+/** RunConclusion without null â€” safe to use as a select value or filter key */
 export type RunConclusionFilter = NonNullable<RunConclusion>;
 
 export interface WorkflowRun {
@@ -29,13 +29,13 @@ export interface WorkflowRun {
   };
 }
 
-// ── Enriched run (includes which repo it came from) ───────────────────────────
+// â”€â”€ Enriched run (includes which repo it came from) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export interface EnrichedRun extends WorkflowRun {
   repoKey: RepoKey;
 }
 
-// ── Store shape ───────────────────────────────────────────────────────────────
+// â”€â”€ Store shape â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export type FetchState = 'idle' | 'loading' | 'error';
 

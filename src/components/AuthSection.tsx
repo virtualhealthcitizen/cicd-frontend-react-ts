@@ -1,8 +1,8 @@
-import { useRef, useState, useCallback, type KeyboardEvent } from 'react';
-import { useGitHubStore } from '../state/usegithubstore';
-import type { RepoKey } from '../index';
+﻿import { useRef, useState, useCallback, type KeyboardEvent } from 'react';
+import { useGitHubStore } from '../state/useGitHubStore';
+import type { RepoKey } from '../types';
 
-// ── Repo tag ──────────────────────────────────────────────────────────────────
+// â”€â”€ Repo tag â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface RepoTagProps {
   repoKey: RepoKey;
@@ -11,7 +11,7 @@ interface RepoTagProps {
 }
 
 function RepoTag({ repoKey, status, onRemove }: RepoTagProps) {
-  const suffix = status === 'ok' ? ' ✓' : status === 'error' ? ' ✕' : '';
+  const suffix = status === 'ok' ? ' âœ“' : status === 'error' ? ' âœ•' : '';
   return (
     <span className={`repo-tag status-${status}`}>
       {repoKey}{suffix}
@@ -27,13 +27,13 @@ function RepoTag({ repoKey, status, onRemove }: RepoTagProps) {
   );
 }
 
-// ── Loader ────────────────────────────────────────────────────────────────────
+// â”€â”€ Loader â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function Loader() {
   return <span className="loader" aria-label="Loading" />;
 }
 
-// ── AuthSection ───────────────────────────────────────────────────────────────
+// â”€â”€ AuthSection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function AuthSection() {
   const repos              = useGitHubStore(s => s.repos);
@@ -155,7 +155,7 @@ export default function AuthSection() {
           ref={inputRef}
           type="text"
           className="repo-tag-text-input"
-          placeholder={inputError || 'owner/repo — press Enter or comma to add'}
+          placeholder={inputError || 'owner/repo â€” press Enter or comma to add'}
           style={inputError ? { color: 'var(--error-fg)' } : undefined}
           value={inputVal}
           autoComplete="off"
@@ -207,13 +207,13 @@ export default function AuthSection() {
           disabled={connecting}
           onClick={handleConnect}
         >
-          {connecting ? <><Loader /> Connecting…</> : 'Connect'}
+          {connecting ? <><Loader /> Connectingâ€¦</> : 'Connect'}
         </button>
         <button type="button" className="btn" onClick={handleClear}>
           Clear all
         </button>
         <span className={`status-indicator${statusClass ? ` ${statusClass}` : ''}`}>
-          {connecting ? <><Loader /> Connecting…</> : statusText}
+          {connecting ? <><Loader /> Connectingâ€¦</> : statusText}
         </span>
       </div>
 
