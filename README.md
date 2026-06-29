@@ -15,6 +15,28 @@ Ported from a plain HTML/CSS/JS prototype to a typed Vite/React stack with [Zust
 - **Sequential or parallel dispatch** — run selected workflows one after another, or fire them all at once
 - **Run history panel** — view recent workflow runs across all connected repos with status, conclusion, actor, and a link back to GitHub
 
+## Project structure
+
+```
+src/
+├── main.tsx               # React entry point
+├── App.tsx                # top-level layout + section composition
+├── components/            # one file per UI section
+│   ├── AuthSection.tsx        # add/validate owner/repo targets + PAT
+│   ├── WorkflowList.tsx       # browse & select workflows
+│   ├── TriggerConfig.tsx      # ref type/value + sequential|parallel mode
+│   ├── WorkflowInputs.tsx     # arbitrary inputs key/value pairs
+│   ├── DispatchSection.tsx    # fire dispatches + per-run results
+│   ├── WorkflowRuns.tsx       # recent-runs history panel
+│   └── Nav.tsx
+├── state/                 # Zustand stores
+│   ├── useGitHubStore.ts      # repos, workflows, selection, dispatch
+│   └── useRunsStore.ts        # run-history fetching + filters
+└── types/                 # all shared domain types
+    ├── index.ts               # repos, workflows, dispatch, run results
+    └── runs.ts                # run-history view types
+```
+
 ## Prerequisites
 
 - Node.js 18+

@@ -1,5 +1,5 @@
-import { useGitHubStore } from '../state/usegithubstore';
-import type { RefType, DispatchMode } from '../index';
+﻿import { useGitHubStore } from '../state/useGitHubStore';
+import type { RefType, DispatchMode } from '../types';
 
 export default function TriggerConfig() {
   const gitRef       = useGitHubStore(s => s.gitRef);

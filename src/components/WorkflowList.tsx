@@ -1,8 +1,8 @@
-import { useGitHubStore } from '../state/usegithubstore';
-import { isWorkflowError } from '../index';
-import type { RepoKey, Workflow } from '../index';
+﻿import { useGitHubStore } from '../state/useGitHubStore';
+import { isWorkflowError } from '../types';
+import type { RepoKey, Workflow } from '../types';
 
-// ── Checkbox SVG tick ─────────────────────────────────────────────────────────
+// â”€â”€ Checkbox SVG tick â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function CheckTick() {
   return (
@@ -25,7 +25,7 @@ function CheckTick() {
   );
 }
 
-// ── Individual workflow row ────────────────────────────────────────────────────
+// â”€â”€ Individual workflow row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface WorkflowRowProps {
   repoKey:  RepoKey;
@@ -59,14 +59,14 @@ function WorkflowRow({ repoKey, wf, selected, onToggle }: WorkflowRowProps) {
   );
 }
 
-// ── Loader spinner ────────────────────────────────────────────────────────────
+// â”€â”€ Loader spinner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 // @ts-ignore
 function Loader() {
   return <span className="loader" aria-label="Loading" />;
 }
 
-// ── WorkflowList ──────────────────────────────────────────────────────────────
+// â”€â”€ WorkflowList â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function WorkflowList() {
   const repos         = useGitHubStore(s => s.repos);

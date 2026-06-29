@@ -1,7 +1,7 @@
-import { useGitHubStore } from '../state/usegithubstore';
-import type { RunResult } from '../index';
+﻿import { useGitHubStore } from '../state/useGitHubStore';
+import type { RunResult } from '../types';
 
-// ── Loader ────────────────────────────────────────────────────────────────────
+// â”€â”€ Loader â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function Loader({ size = 13 }: { size?: number }) {
   return (
@@ -13,7 +13,7 @@ function Loader({ size = 13 }: { size?: number }) {
   );
 }
 
-// ── Run result row ────────────────────────────────────────────────────────────
+// â”€â”€ Run result row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function RunRow({ result }: { result: RunResult }) {
   const badgeClass =
@@ -33,11 +33,11 @@ function RunRow({ result }: { result: RunResult }) {
   );
 }
 
-// ── DispatchSection ───────────────────────────────────────────────────────────
+// â”€â”€ DispatchSection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function DispatchSection() {
   const repos             = useGitHubStore(s => s.repos);
-  // Subscribed for reactivity — component must re-render when any of these change
+  // Subscribed for reactivity â€” component must re-render when any of these change
   //@ts-ignore
   const _selectedIds      = useGitHubStore(s => s.selectedIds);   // eslint-disable-line @typescript-eslint/no-unused-vars
   //@ts-ignore
@@ -55,7 +55,7 @@ export default function DispatchSection() {
 
   const selectedItems = getSelectedItems();
 
-  // Build preview text — mirrors buildPayload() but purely for display
+  // Build preview text â€” mirrors buildPayload() but purely for display
   const previewText = (() => {
     if (selectedItems.length === 0) {
       return 'Add repositories and select workflows to preview the request';
@@ -110,7 +110,7 @@ export default function DispatchSection() {
           disabled={isDispatching}
           onClick={handleTrigger}
         >
-          {isDispatching ? <><Loader size={11} /> Triggering…</> : 'Trigger selected'}
+          {isDispatching ? <><Loader size={11} /> Triggeringâ€¦</> : 'Trigger selected'}
         </button>
         <button type="button" className="btn" onClick={handleClear}>
           Clear

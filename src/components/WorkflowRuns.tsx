@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { useGitHubStore }  from '../state/usegithubstore';
+﻿import { useEffect } from 'react';
+import { useGitHubStore }  from '../state/useGitHubStore';
 import { useRunsStore }    from '../state/useRunsStore';
 import { PAGE_SIZE_OPTIONS } from '../types/runs';
 import type { EnrichedRun, RunConclusion, RunStatus, RunConclusionFilter, PageSize } from '../types/runs';
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function timeSince(iso: string): string {
   const secs = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
@@ -24,7 +24,7 @@ function formatDate(iso: string): string {
     + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
 
-// ── Status badge ──────────────────────────────────────────────────────────────
+// â”€â”€ Status badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface StatusBadgeProps {
   status:     RunStatus;
@@ -68,7 +68,7 @@ function StatusBadge({ status, conclusion }: StatusBadgeProps) {
   return <span className={`run-status-badge ${cls}`}>{lbl}</span>;
 }
 
-// ── Table row ─────────────────────────────────────────────────────────────────
+// â”€â”€ Table row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function RunRow({ run }: { run: EnrichedRun }) {
   return (
@@ -84,7 +84,7 @@ function RunRow({ run }: { run: EnrichedRun }) {
           className="runs-name-link"
           title={run.display_title}
         >
-          {run.display_title || run.name || '—'}
+          {run.display_title || run.name || 'â€”'}
         </a>
         <span className="runs-event-tag">{run.event}</span>
       </td>
@@ -116,7 +116,7 @@ function RunRow({ run }: { run: EnrichedRun }) {
   );
 }
 
-// ── Pager ─────────────────────────────────────────────────────────────────────
+// â”€â”€ Pager â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface PagerProps {
   page:           number;
@@ -185,7 +185,7 @@ function Pager({ page, totalPages, totalCount, pageSize, loading, showPageNav, o
   );
 }
 
-// ── Status filter options ─────────────────────────────────────────────────────
+// â”€â”€ Status filter options â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const STATUS_OPTIONS: { value: string; label: string }[] = [
   { value: 'all',             label: 'All statuses'    },
@@ -199,7 +199,7 @@ const STATUS_OPTIONS: { value: string; label: string }[] = [
   { value: 'skipped',         label: 'Skipped'         },
 ];
 
-// ── WorkflowRuns ──────────────────────────────────────────────────────────────
+// â”€â”€ WorkflowRuns â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function WorkflowRuns() {
   const repos = useGitHubStore(s => s.repos);
@@ -231,7 +231,7 @@ export default function WorkflowRuns() {
   const isLoading     = fetchState === 'loading';
   const totalPages    = getTotalPages();
 
-  // Fetch on mount / when connected repos change — always starts at page 1
+  // Fetch on mount / when connected repos change â€” always starts at page 1
   useEffect(() => {
     if (connectedRepos.length > 0) loadPage(connectedRepos, token, 1, pageSize);
     else clearRuns();
@@ -265,7 +265,7 @@ export default function WorkflowRuns() {
         <input
           type="text"
           className="runs-search"
-          placeholder="Search by name, branch, actor, SHA…"
+          placeholder="Search by name, branch, actor, SHAâ€¦"
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
@@ -295,7 +295,7 @@ export default function WorkflowRuns() {
           disabled={isLoading || connectedRepos.length === 0}
         >
           {isLoading
-            ? <><span className="loader" style={{ width: 11, height: 11, borderWidth: 1.5 }} /> Refreshing…</>
+            ? <><span className="loader" style={{ width: 11, height: 11, borderWidth: 1.5 }} /> Refreshingâ€¦</>
             : 'Refresh'}
         </button>
         {lastFetched && !isLoading && (
@@ -347,7 +347,7 @@ export default function WorkflowRuns() {
         </div>
       )}
 
-      {/* Pager — shown whenever we have data or are loading */}
+      {/* Pager â€” shown whenever we have data or are loading */}
       {(allRuns.length > 0 || isLoading) && connectedRepos.length > 0 && (
         <Pager
           page={page}
@@ -365,7 +365,7 @@ export default function WorkflowRuns() {
       {/* Live indicator */}
       {hasActive && (
         <div className="runs-footer">
-          <span className="runs-live-badge">● Live — refreshing every 30s</span>
+          <span className="runs-live-badge">â— Live â€” refreshing every 30s</span>
         </div>
       )}
     </div>

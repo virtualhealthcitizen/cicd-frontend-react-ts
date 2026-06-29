@@ -9,7 +9,6 @@ import type {
   RunConclusionFilter,
   // PageSize,
 } from '../types/runs';
-// import type { RepoKey } from '../types/index';
 
 function githubHeaders(token: string): Record<string, string> {
   return {

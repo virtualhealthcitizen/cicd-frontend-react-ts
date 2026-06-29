@@ -1,4 +1,4 @@
-import { useGitHubStore } from '../state/usegithubstore';
+﻿import { useGitHubStore } from '../state/useGitHubStore';
 
 export default function WorkflowInputs() {
   const params       = useGitHubStore(s => s.params);
