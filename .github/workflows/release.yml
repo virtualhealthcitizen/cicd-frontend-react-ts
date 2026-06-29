@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Create release zip
+        run: |
+          tag="${{ github.ref_name }}"
+          dest="cicd-frontend-react-ts-$tag"
+          mv dist "$dest"
+          zip -r "$dest.zip" "$dest"
+          echo "Packaged: $dest.zip"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: "cicd-frontend-react-ts ${{ github.ref_name }}"
+          files: "cicd-frontend-react-ts-${{ github.ref_name }}.zip"
+          generate_release_notes: true
