@@ -1,5 +1,8 @@
 # cicd-frontend-react-ts
 
+[![CI](https://github.com/virtualhealthcitizen/cicd-frontend-react-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/virtualhealthcitizen/cicd-frontend-react-ts/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/virtualhealthcitizen/cicd-frontend-react-ts?sort=semver)](https://github.com/virtualhealthcitizen/cicd-frontend-react-ts/releases/latest)
+
 A React + TypeScript + Vite frontend for dispatching GitHub Actions `workflow_dispatch` events. Browse repositories and their workflows, configure a git ref and optional input parameters, then fire runs — sequentially or in parallel — without pushing a commit or navigating GitHub's UI.
 
 Ported from a plain HTML/CSS/JS prototype to a typed Vite/React stack with [Zustand](https://github.com/pmndrs/zustand) for state management.
