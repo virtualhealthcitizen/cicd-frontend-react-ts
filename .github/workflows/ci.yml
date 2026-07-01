@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Lint
+        # Non-blocking for now: the ported source still carries pre-existing
+        # lint debt (tracked in todo.md). Build/typecheck below is the gate.
+        continue-on-error: true
+        run: npm run lint
+
+      - name: Build (typecheck + bundle)
+        run: npm run build
