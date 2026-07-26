@@ -28,6 +28,30 @@ function githubHeaders(token: string): Record<string, string> {
   };
 }
 
+/**
+ * Client-side git-ref format check — the subset of `git check-ref-format`
+ * rules worth catching before a `workflow_dispatch` POST that would otherwise
+ * 4xx at the API. An empty ref is treated as valid because `buildPayload()`
+ * falls back to the default branch ('main'). Pure & side-effect-free.
+ */
+export function isValidGitRef(ref: string): boolean {
+  const r = ref.trim();
+  if (r === '') return true;                   // buildPayload() -> 'main'
+  if (r.length > 255) return false;
+  if (/[\s~^:?*[\\]/.test(r)) return false;    // whitespace + forbidden chars
+  for (let i = 0; i < r.length; i++) {         // ASCII control chars
+    const c = r.charCodeAt(i);
+    if (c < 0x20 || c === 0x7f) return false;
+  }
+  if (r.startsWith('/') || r.endsWith('/')) return false;
+  if (r.startsWith('.') || r.endsWith('.')) return false;
+  if (r.endsWith('.lock')) return false;
+  if (r.includes('..') || r.includes('//')) return false;
+  if (r.includes('@{')) return false;
+  if (r === '@') return false;
+  return true;
+}
+
 async function fetchAllWorkflowsForRepo(
   owner: string,
   repo:  string,
