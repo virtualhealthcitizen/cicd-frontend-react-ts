@@ -13,9 +13,9 @@ Pick from the top of each section; move shipped items into the Burndown Log with
 ## Medium
 
 - [ ] Extract the raw `fetch` calls in `useGitHubStore.ts` / `useRunsStore.ts` into a typed `githubClient` module with shared auth headers and error mapping.
-- [ ] Add a loading/disabled state to the Dispatch button while requests are in flight to prevent double-fires.
+- [x] Add a loading/disabled state to the Dispatch button while requests are in flight to prevent double-fires. — already shipped (`isDispatching` guard + "Triggering…" loader).
 - [ ] Auto-refresh the Run history panel (poll or manual refresh button) so freshly dispatched runs appear without a full reload.
-- [ ] Validate `owner/repo` input shape client-side before hitting the API to give faster feedback.
+- [ ] Validate `owner/repo` input shape client-side before hitting the API to give faster feedback. (Partial: the git-ref is now validated client-side — see Burndown Log; `owner/repo` shape check still open.)
 
 ## Later
 
@@ -26,4 +26,5 @@ Pick from the top of each section; move shipped items into the Burndown Log with
 
 ## Burndown Log
 
+- 2026-07-26 — Sharper Dispatch UX: added a pure `isValidGitRef()` git-ref format check; the Dispatch button is now disabled (with a tooltip + inline hint) until the branch/tag/SHA is valid. Confirmed the in-flight disabled state was already present.
 - 2026-06-30 — Release prep: added CI workflow, README status badges, and this backlog; cut release v0.1.1.

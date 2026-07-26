@@ -1,4 +1,4 @@
-﻿import { useGitHubStore } from '../state/useGitHubStore';
+﻿import { useGitHubStore, isValidGitRef } from '../state/useGitHubStore';
 import type { RunResult } from '../types';
 
 // â”€â”€ Loader â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -42,8 +42,7 @@ export default function DispatchSection() {
   const _selectedIds      = useGitHubStore(s => s.selectedIds);   // eslint-disable-line @typescript-eslint/no-unused-vars
   //@ts-ignore
   const _repoWfs          = useGitHubStore(s => s.repoWfs);       // eslint-disable-line @typescript-eslint/no-unused-vars
-  //@ts-ignore
-  const _gitRef           = useGitHubStore(s => s.gitRef);        // eslint-disable-line @typescript-eslint/no-unused-vars
+  const gitRef            = useGitHubStore(s => s.gitRef);
   //@ts-ignore
   const _params           = useGitHubStore(s => s.params);        // eslint-disable-line @typescript-eslint/no-unused-vars
   const buildPayload      = useGitHubStore(s => s.buildPayload);
@@ -54,6 +53,7 @@ export default function DispatchSection() {
   const isDispatching     = useGitHubStore(s => s.isDispatching);
 
   const selectedItems = getSelectedItems();
+  const refValid      = isValidGitRef(gitRef);
 
   // Build preview text â€” mirrors buildPayload() but purely for display
   const previewText = (() => {
@@ -107,7 +107,8 @@ export default function DispatchSection() {
           type="button"
           className="btn btn-success"
           id="trigger-btn"
-          disabled={isDispatching}
+          disabled={isDispatching || !refValid}
+          title={!refValid ? 'Enter a valid branch, tag, or SHA before dispatching' : undefined}
           onClick={handleTrigger}
         >
           {isDispatching ? <><Loader size={11} /> Triggeringâ€¦</> : 'Trigger selected'}
@@ -116,6 +117,14 @@ export default function DispatchSection() {
           Clear
         </button>
       </div>
+
+      {/* Ref validation hint */}
+      {!refValid && (
+        <p style={{ fontSize: '12px', color: 'var(--error-fg)', marginTop: '6px' }}>
+          <code style={{ fontFamily: 'var(--font-mono)' }}>{gitRef}</code>{' '}
+          is not a valid branch, tag, or SHA â€” dispatch is disabled until it is fixed.
+        </p>
+      )}
 
       {/* Progress bar */}
       {runResults.length > 0 && (
